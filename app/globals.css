@@ -145,3 +145,94 @@
     linear-gradient(to bottom, var(--border) 1px, transparent 1px);
   background-size: 40px 40px;
 }
+/* Dismissed promo bar: the class is set by the head script in layout.tsx
+   before paint, so a dismissed bar never flashes on load. */
+.promo-dismissed [data-promo-bar] {
+  display: none;
+}
+
+/* Animated rainbow border for the header's GitHub star button. Registering the
+   angle lets the browser interpolate it, so the conic gradient spins. */
+@property --border-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes border-spin {
+  to {
+    --border-angle: 360deg;
+  }
+}
+
+.animated-border {
+  background: conic-gradient(
+    from var(--border-angle),
+    var(--chart-1),
+    var(--chart-3),
+    var(--chart-4),
+    var(--chart-2),
+    var(--chart-5),
+    var(--chart-1)
+  );
+  animation: border-spin 4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-border {
+    animation: none;
+  }
+}
+
+/* Gentle bob for the star in the GitHub star prompt. */
+@keyframes star-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(4deg);
+  }
+}
+
+/* Star prompt: blinking mascot, bobbing confetti, glowing progress bar. */
+@keyframes star-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes confetti-bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -5px;
+  }
+}
+
+@keyframes bar-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 8px 1px rgb(251 191 36 / 0.45);
+  }
+  50% {
+    box-shadow: 0 0 18px 4px rgb(251 191 36 / 0.8);
+  }
+}
+
+@keyframes bar-shimmer {
+  0% {
+    transform: translateX(0);
+  }
+  70%,
+  100% {
+    transform: translateX(400%);
+  }
+}

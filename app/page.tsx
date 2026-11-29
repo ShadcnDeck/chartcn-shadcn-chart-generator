@@ -18,6 +18,7 @@ import {
 
 import { ChartPreview } from "@/components/chart-preview";
 import { CopyButton } from "@/components/copy-button";
+import { GitHubStarButton } from "@/components/github-star-button";
 import { FaqList } from "@/components/faq-list";
 import { InteractiveGrid } from "@/components/interactive-grid";
 import { JsonLd } from "@/components/json-ld";
@@ -29,7 +30,6 @@ import { parseCSV } from "@/lib/csv-parser";
 import { faqs } from "@/lib/faq";
 import { sampleCSV } from "@/lib/sample-data";
 import { homeSchema } from "@/lib/schema";
-import { GITHUB_URL } from "@/lib/seo";
 
 
 const features = [
@@ -148,16 +148,7 @@ export default function Home() {
               >
                 View all charts
               </Link>
-              <a
-                href={GITHUB_URL}
-                target="_blank"
-                rel="noreferrer"
-                className={cn(
-                  buttonVariants({ variant: "outline", size: "lg" }),
-                )}
-              >
-                Star on GitHub
-              </a>
+              <GitHubStarButton size="lg" />
             </div>
 
             <div className="motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:fill-mode-both flex flex-wrap items-center justify-center gap-2 pt-2 duration-700 delay-[320ms]">

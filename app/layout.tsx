@@ -3,10 +3,11 @@ import { Geist_Mono, Instrument_Serif, Space_Grotesk } from "next/font/google";
 
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { PROMO_DISMISS_KEY, PROMO_DISMISSED_CLASS } from "@/lib/promo";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
-const themeInitScript = `(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark')}}catch(e){}})()`;
+const themeInitScript = `(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark')}if(localStorage.getItem('${PROMO_DISMISS_KEY}')){document.documentElement.classList.add('${PROMO_DISMISSED_CLASS}')}}catch(e){}})()`;
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
