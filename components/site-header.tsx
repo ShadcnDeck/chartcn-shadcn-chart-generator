@@ -1,6 +1,5 @@
-import Link from "next/link"
-
 import { GitHubStarButton } from "@/components/github-star-button"
+import { Link } from "@/components/link"
 import { NavHighlight } from "@/components/nav-highlight"
 import { PromoBar } from "@/components/promo-bar"
 import { ShadcnDeckLogo } from "@/components/shadcndeck-logo"

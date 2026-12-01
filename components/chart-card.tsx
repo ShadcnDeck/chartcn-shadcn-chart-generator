@@ -1,4 +1,3 @@
-import Link from "next/link"
 import {
   AreaChart,
   BarChart3,
@@ -18,6 +17,7 @@ import {
 } from "lucide-react"
 
 import { ChartPreview } from "@/components/chart-preview"
+import { Link } from "@/components/link"
 import {
   Card,
   CardContent,

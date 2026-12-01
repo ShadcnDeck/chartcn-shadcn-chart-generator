@@ -1,4 +1,3 @@
-import Link from "next/link";
 import {
   AreaChart,
   BarChart3,
@@ -22,6 +21,7 @@ import { GitHubStarButton } from "@/components/github-star-button";
 import { FaqList } from "@/components/faq-list";
 import { InteractiveGrid } from "@/components/interactive-grid";
 import { JsonLd } from "@/components/json-ld";
+import { Link } from "@/components/link";
 import { Reveal } from "@/components/reveal";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";

@@ -1,6 +1,5 @@
 import { Suspense } from "react"
 import type { Metadata } from "next"
-import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowRight } from "lucide-react"
 
@@ -9,6 +8,7 @@ import { ChartDetail, ChartDetailClient } from "@/components/chart-detail-client
 import { CopyButton } from "@/components/copy-button"
 import { FaqList } from "@/components/faq-list"
 import { JsonLd } from "@/components/json-ld"
+import { Link } from "@/components/link"
 import { COMMON_DATA_NOTE, chartSeo } from "@/lib/chart-seo"
 import {
   chartTypeDescriptions,

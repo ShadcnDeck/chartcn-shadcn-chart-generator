@@ -14,8 +14,8 @@ const sizes = {
 }
 
 /** GitHub link with a live star count inside a spinning rainbow border
- * (`.animated-border` in globals.css). The star fetch is cached and deduped,
- * so rendering this in several places costs one request per hour. */
+ * (`.animated-border` in globals.css). Every page shares one cached star
+ * count, so rendering this in several places adds no extra GitHub requests. */
 export async function GitHubStarButton({ size = "default" }: { size?: keyof typeof sizes }) {
   const stars = await getGitHubStars()
   const s = sizes[size]
