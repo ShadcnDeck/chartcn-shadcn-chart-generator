@@ -1,3 +1,4 @@
+import { readdirSync } from "node:fs";
 import path from "node:path";
 import type { NextConfig } from "next";
 
@@ -17,10 +18,16 @@ const nextConfig: NextConfig = {
     root: path.join(__dirname),
   },
   async headers() {
-    return [
-      { source: "/og-banner.jpg", headers: imageCacheHeaders },
-      { source: "/changelog/:file(.+\\.webp)", headers: imageCacheHeaders },
-    ];
+    // List the files that exist instead of using a wildcard: header rules also
+    // apply to 404s, so a wildcard would cache a missing image's 404 for a day.
+    const changelogImages = readdirSync(path.join(__dirname, "public/changelog"))
+      .filter((file) => file.endsWith(".webp"))
+      .map((file) => `/changelog/${file}`);
+
+    return ["/og-banner.jpg", ...changelogImages].map((source) => ({
+      source,
+      headers: imageCacheHeaders,
+    }));
   },
   // With a basePath, the bare origin (e.g. localhost:3000/) is a 404. Send it
   // to the app instead. In production the landing site only proxies
