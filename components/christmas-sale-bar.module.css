@@ -1,0 +1,32 @@
+.candyCane {
+  width: 16px;
+  height: 26px;
+  background: repeating-linear-gradient(-38deg, #fff4e6 0 3px, #f36778 3px 6px);
+  clip-path: path(
+    'M 1 8 C 1 4 4 1 8 1 C 12 1 15 4 15 8 L 15 23 Q 15 25 13 25 L 12 25 Q 10 25 10 23 L 10 8 C 10 6 9 5 8 5 C 6 5 5 6 5 8 Q 5 10 3 10 Q 1 10 1 8 Z'
+  );
+}
+
+.flake {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  animation: snow-fall 6s linear infinite;
+}
+
+@keyframes snow-fall {
+  0% {
+    opacity: 0;
+    transform: translate(-5px, -5px);
+  }
+
+  20%,
+  80% {
+    opacity: 0.48;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(12px, 100%);
+  }
+}

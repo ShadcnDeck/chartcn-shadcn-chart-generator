@@ -145,12 +145,6 @@
     linear-gradient(to bottom, var(--border) 1px, transparent 1px);
   background-size: 40px 40px;
 }
-/* Dismissed promo bar: the class is set by the head script in layout.tsx
-   before paint, so a dismissed bar never flashes on load. */
-.promo-dismissed [data-promo-bar] {
-  display: none;
-}
-
 /* Animated rainbow border for the header's GitHub star button. Registering the
    angle lets the browser interpolate it, so the conic gradient spins. */
 @property --border-angle {
